@@ -4,17 +4,23 @@
 extern crate enum_primitive_derive;
 extern crate num_traits;
 
-
 pub mod aoc;
 // mod aoc21;
 mod aoc22;
 mod aoc23;
 mod aoc24;
 mod aoc25;
+mod aoc26;
 
 static FIRST_YEAR: usize = 2022;
-static YEAR: usize = 2025;
-static RUNS: [[fn(); 25]; 4] = [aoc22::RUNS, aoc23::RUNS, aoc24::RUNS, aoc25::RUNS];
+static YEAR: usize = 2026;
+static RUNS: [[fn(); 25]; 5] = [
+    aoc22::RUNS,
+    aoc23::RUNS,
+    aoc24::RUNS,
+    aoc25::RUNS,
+    aoc26::RUNS,
+];
 
 use chrono::{self, Datelike};
 use std::env;
