@@ -1,24 +1,59 @@
+use std::collections::HashSet;
+
 use super::YEAR;
 static DAY: usize = 04;
 
-fn input() -> String {
-    crate::aoc::input_raw(YEAR, DAY)
-        //.lines()
-        //.map(|ls| ls.parse::<_>().unwrap())
-        //.collect()
+fn input() -> Vec<String> {
+    crate::aoc::input_raw(YEAR, DAY).trim()
+        .lines()
+        .map(|ls| ls.to_owned())
+        .collect()
 }
 
-fn part1(_inputs: &str) -> u32 {
-    todo!();
+// Compute the shortest sequence that can fill in the blanks ('?') of the
+// given line.
+fn instr_len(line: &str) -> usize {
+    let chars_present = line.chars().filter(|c| *c != '?').collect::<HashSet<_>>();
+    if chars_present.len() < 2 {
+        return 1_usize // With none or one unique colour present, only one instruction is needed.
+    }
+    'seq_len: for n in 2..line.len() {
+        let mut seq = vec!['?'; n];
+        for (i, c) in line.chars().enumerate() {
+            let idx = i % n;
+            if seq[idx] == '?' {
+                seq[idx] = c;
+            } else if c != '?' && seq[idx] != c {
+                // Sequence broken
+                // println!("seq is {:?} but {} -> {} is {}", seq, i, idx, c);
+                continue 'seq_len;
+            }
+        }
+        // 'inner successfully completed
+        // println!("{} -> {} ({})", line, seq.iter().collect::<String>(), n);
+        return n
+    }
+    return line.len()
 }
 
-fn part2(_inputs: &str) -> u32 {
-    todo!();
+// Sum instruction length of each line.
+fn part1(inputs: &Vec<String>) -> usize {
+    inputs.iter().map(|line| instr_len(line)).sum::<_>()
+}
+
+// Merge lines into one, and compute instruction length.
+fn part2(inputs: &Vec<String>) -> usize {
+    let barcode = inputs.join("");
+    instr_len(&barcode)
 }
 
 #[test]
 fn test_2026_day4_part1() {
-    // TODO
+    assert_eq!(instr_len(&"rgbrgbrgbr"), 3);
+    assert_eq!(instr_len("?rv"), 2);
+    assert_eq!(instr_len("??bg?v??"), 4);
+    assert_eq!(instr_len("??b?????"), 1);
+    assert_eq!(instr_len("????"), 1);
 }
 
 #[test]
@@ -45,5 +80,3 @@ pub fn run() {
     println!("Took {:?}", pt_start.elapsed().unwrap());
     println!("Total time: {:?}", start.elapsed().unwrap());
 }
-
-
